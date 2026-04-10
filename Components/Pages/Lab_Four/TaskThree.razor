@@ -1,0 +1,56 @@
+﻿@page "/lab4/task3"
+@inject IJSRuntime JS
+
+<a href="/LabFour">⬅ Назад к меню</a>
+<hr />
+
+<script>
+    window.textHelper = {
+        getSelection: function(id) {
+            let el = document.getElementById(id);
+            return el.value.substring(el.selectionStart, el.selectionEnd);
+        },
+        pasteAtCursor: function(id, text) {
+            let el = document.getElementById(id);
+            el.setRangeText(text, el.selectionStart, el.selectionEnd, 'end');
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+    };
+</script>
+
+<div style="display: flex; flex-direction: column; width: 450px; gap: 10px;">
+    <textarea id="myTextArea" @bind="textAreaContent" rows="5"></textarea>
+
+    <div style="display: flex; justify-content: center; gap: 10px;">
+        <button @onclick="CopyAllText">Copy all</button>
+        <button @onclick="CopySelection">Copy</button>
+        <button @onclick="PasteAtCursor">Paste</button>
+    </div>
+</div>
+
+@code {
+    private string textAreaContent = "Some text...me texme texSome text...me tex\nme tex";
+
+    private async Task CopyAllText()
+    {
+        await Microsoft.Maui.ApplicationModel.DataTransfer.Clipboard.Default.SetTextAsync(textAreaContent);
+    }
+
+    private async Task CopySelection()
+    {
+        var selectedText = await JS.InvokeAsync<string>("textHelper.getSelection", "myTextArea");
+        if (!string.IsNullOrEmpty(selectedText))
+        {
+            await Microsoft.Maui.ApplicationModel.DataTransfer.Clipboard.Default.SetTextAsync(selectedText);
+        }
+    }
+
+    private async Task PasteAtCursor()
+    {
+        if (Microsoft.Maui.ApplicationModel.DataTransfer.Clipboard.Default.HasText)
+        {
+            var textToPaste = await Microsoft.Maui.ApplicationModel.DataTransfer.Clipboard.Default.GetTextAsync();
+            await JS.InvokeVoidAsync("textHelper.pasteAtCursor", "myTextArea", textToPaste);
+        }
+    }
+}

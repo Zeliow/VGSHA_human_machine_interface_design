@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="VGSHA_human_machine_interface_design.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

@@ -1,0 +1,19 @@
+﻿@page "/LabFour"
+@inject NavigationManager Navigation
+
+<h3>Лабораторная работа 4: Виджет Text</h3>
+<p>Выберите задание для проверки:</p>
+
+<button @onclick='() => Navigation.NavigateTo("/lab4/task1")'>Задание 1: Кнопка Add</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab4/task2")'>Задание 2: Copy All и Paste</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab4/task3")'>Задание 3: Copy (выделение) и Paste (курсор)</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab4/task4")'>Задание 4: Copy, Cut, Paste</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab4/task5")'>Задание 5: Форматирование текста</button>

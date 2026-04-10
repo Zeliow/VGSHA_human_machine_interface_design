@@ -1,0 +1,48 @@
+﻿@page "/lab3/task2"
+
+<a href="/LabThree">⬅ Назад к меню</a>
+<hr />
+
+<label>Выберите верный вариант написания слов в русском языке</label>
+<br />
+
+<div>
+    <input type="radio" name="q" value="1" @onchange="() => selectedAnswer = 1" /> пастолку, пасколку
+</div>
+<div>
+    <input type="radio" name="q" value="2" @onchange="() => selectedAnswer = 2" /> вилька, тарелька
+</div>
+<div style="display: flex; align-items: center; gap: 5px;">
+    <input type="radio" name="q" value="3" @onchange="() => selectedAnswer = 3" /> ваша версия:
+    <input type="text" @bind="userText" />
+</div>
+
+<div style="margin-top: 10px; text-align: center; width: 300px;">
+    <button @onclick="CheckAnswer">Проверить</button>
+    <div style="margin-top: 5px;">@resultMessage</div>
+</div>
+
+@code {
+    private int selectedAnswer = 0;
+    private string userText = "";
+    private string resultMessage = "";
+
+    private void CheckAnswer()
+    {
+        if (selectedAnswer == 1 || selectedAnswer == 2)
+        {
+            resultMessage = "ошибка ;(";
+        }
+        else if (selectedAnswer == 3)
+        {
+            if (userText.Trim().ToLower() == "правильно")
+                resultMessage = "ПРАВИЛЬНО!";
+            else
+                resultMessage = "ошибка ;(";
+        }
+        else
+        {
+            resultMessage = "Выберите вариант!";
+        }
+    }
+}

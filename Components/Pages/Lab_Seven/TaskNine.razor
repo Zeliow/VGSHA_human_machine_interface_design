@@ -1,0 +1,32 @@
+﻿@page "/lab7/task9"
+@using System.Threading
+
+<a href="/LabSeven">⬅ Назад к меню</a>
+<hr />
+
+<button @onclick="StartAnim">Старт</button>
+
+<svg width="400" height="300" style="background: black; border: 1px solid gray; margin-top: 10px;">
+    <circle cx="@x" cy="@y" r="20" fill="red" />
+</svg>
+
+@code {
+    private double x = 20, y = 150;
+    private double dx = 5;
+    private bool isRunning = false;
+
+    private async Task StartAnim()
+    {
+        if (isRunning) return;
+        isRunning = true;
+
+        while (isRunning)
+        {
+            x += dx;
+            if (x >= 380 || x <= 20) dx = -dx;
+
+            StateHasChanged();
+            await Task.Delay(20);
+        }
+    }
+}

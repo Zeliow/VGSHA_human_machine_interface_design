@@ -1,0 +1,62 @@
+﻿@page "/lab4/task5"
+@inject IJSRuntime JS
+@using System.Globalization
+
+<a href="/LabFour">⬅ Назад к меню</a>
+<hr />
+
+<script>
+    window.textHelper = {
+        getSelection: function(id) {
+            let el = document.getElementById(id);
+            return el.value.substring(el.selectionStart, el.selectionEnd);
+        },
+        pasteAtCursor: function(id, text) {
+            let el = document.getElementById(id);
+            el.setRangeText(text, el.selectionStart, el.selectionEnd, 'end');
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+    };
+</script>
+
+<div style="display: flex; flex-direction: column; width: 450px; gap: 10px;">
+    <textarea id="myTextArea5" @bind="textAreaContent" rows="4"></textarea>
+
+    <div style="display: flex; justify-content: center; gap: 5px;">
+        <button @onclick="() => FormatSelection(1)">Capitalize</button>
+        <button @onclick="() => FormatSelection(2)">Lower</button>
+        <button @onclick="() => FormatSelection(3)">Upper</button>
+        <button @onclick="() => FormatSelection(4)">Title</button>
+    </div>
+</div>
+
+@code {
+    private string textAreaContent = "Some Text...";
+
+    private async Task FormatSelection(int formatMode)
+    {
+        var selected = await JS.InvokeAsync<string>("textHelper.getSelection", "myTextArea5");
+        if (string.IsNullOrEmpty(selected)) return;
+
+        string formattedText = selected;
+
+        switch (formatMode)
+        {
+            case 1:
+                formattedText = char.ToUpper(selected[0]) + selected.Substring(1).ToLower();
+                break;
+            case 2:
+                formattedText = selected.ToLower();
+                break;
+            case 3:
+                formattedText = selected.ToUpper();
+                break;
+            case 4:
+                TextInfo textInfo = new CultureInfo("ru-RU", false).TextInfo;
+                formattedText = textInfo.ToTitleCase(selected.ToLower());
+                break;
+        }
+
+        await JS.InvokeVoidAsync("textHelper.pasteAtCursor", "myTextArea5", formattedText);
+    }
+}

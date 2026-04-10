@@ -1,0 +1,52 @@
+﻿@page "/lab2/task5"
+
+<a href="/LabTwo">⬅ Назад к меню</a>
+<hr />
+
+<p>5.1 Интерфейс формы с отступами (padx, pady, ipadx, ipady):</p>
+<div style="display: grid; grid-template-columns: auto auto auto auto; gap: 10px; background-color: #eee; padding: 20px; width: fit-content;">
+
+    <label style="grid-column: 1; grid-row: 1;">Имя:</label>
+    <input type="text" value="Таблица1" style="grid-column: 2 / span 3; grid-row: 1; padding: 5px;" /> <label style="grid-column: 1; grid-row: 2;">Столбцов:</label>
+    <input type="number" value="2" style="grid-column: 2; grid-row: 2; width: 60px;" />
+
+    <label style="grid-column: 3; grid-row: 2; text-align: right;">Строк:</label>
+    <input type="number" value="2" style="grid-column: 4; grid-row: 2; width: 60px;" />
+
+    <button style="grid-column: 1; grid-row: 3; padding: 5px 15px;">Справка</button>
+    <button style="grid-column: 3; grid-row: 3; padding: 5px 15px; background-color: #fca586;">Вставить</button>
+    <button style="grid-column: 4; grid-row: 3; padding: 5px 15px;">Отменить</button>
+</div>
+
+<p>5.2 Шахматная доска (Grid):</p>
+<div style="display: grid; grid-template-columns: 30px repeat(4, 60px); grid-template-rows: 30px repeat(4, 60px); width: fit-content; text-align: center;">
+    <div style="background: yellow; border: 1px solid black;"></div>
+    <div style="background: yellow; border: 1px solid black;">A</div>
+    <div style="background: yellow; border: 1px solid black;">B</div>
+    <div style="background: yellow; border: 1px solid black;">C</div>
+    <div style="background: yellow; border: 1px solid black;">D</div>
+
+    <div style="background: yellow; border: 1px solid black;">8</div>
+    <button style="background: yellow; border: 1px solid black;"></button>
+    <button style="background: brown; border: 1px solid black;"></button>
+    <button style="background: yellow; border: 1px solid black;"></button>
+    <button style="background: brown; border: 1px solid black;"></button>
+
+    <div style="background: yellow; border: 1px solid black;">7</div>
+    <button style="background: brown; border: 1px solid black;"></button>
+    <button style="background: yellow; border: 1px solid black;"></button>
+    <button style="background: brown; border: 1px solid black;"></button>
+    <button style="background: yellow; border: 1px solid black;"></button>
+
+    <div style="background: yellow; border: 1px solid black;">6</div>
+    <button style="background: yellow; border: 1px solid black;"></button>
+    <button style="background: brown; border: 1px solid black;"></button>
+    <button style="background: yellow; border: 1px solid black;"></button>
+    <button style="background: brown; border: 1px solid black;"></button>
+
+    <div style="background: yellow; border: 1px solid black;">5</div>
+    <button style="background: brown; border: 1px solid black;"></button>
+    <button style="background: yellow; border: 1px solid black;"></button>
+    <button style="background: brown; border: 1px solid black;"></button>
+    <button style="background: yellow; border: 1px solid black;"></button>
+</div>

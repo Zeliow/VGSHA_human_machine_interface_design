@@ -1,0 +1,29 @@
+﻿@page "/lab7/task3"
+
+<a href="/LabSeven">⬅ Назад к меню</a>
+<hr />
+
+<button @onclick="GetCoordinates">Получить координаты</button>
+
+<pre style="margin-top: 10px; background: #eee; padding: 10px;">@coordsOutput</pre>
+
+<svg width="600" height="150" style="background: white; border: 1px solid black;">
+    <line x1="@lineX1" y1="@lineY1" x2="@lineX2" y2="@lineY2" stroke="black" />
+    <rect x="@rectX" y="@rectY" width="50" height="30" fill="blue" />
+    <ellipse cx="@ovalCx" cy="@ovalCy" rx="30" ry="15" fill="green" />
+</svg>
+
+@code {
+    private double lineX1 = 10, lineY1 = 40, lineX2 = 100, lineY2 = 40;
+    private double rectX = 150, rectY = 50;
+    private double ovalCx = 300, ovalCy = 65;
+
+    private string coordsOutput = "Нажмите кнопку для получения координат...";
+
+    private void GetCoordinates()
+    {
+        coordsOutput = $"Линия: X1={lineX1}, Y1={lineY1}, X2={lineX2}, Y2={lineY2}\n" +
+                       $"Прямоугольник: X={rectX}, Y={rectY}\n" +
+                       $"Овал: CX={ovalCx}, CY={ovalCy}";
+    }
+}

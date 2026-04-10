@@ -1,0 +1,27 @@
+﻿@page "/lab6/task1"
+
+<a href="/LabSix">⬅ Назад к меню</a>
+<hr />
+
+<div style="display: flex; flex-direction: column; gap: 10px; width: 250px;">
+    <button @onclick="ShowInfo">Информация</button>
+    <button @onclick="ShowWarning">Предупреждение</button>
+    <button @onclick="ShowError">Ошибка</button>
+</div>
+
+@code {
+    private async Task ShowInfo()
+    {
+        await Application.Current!.Windows[0].Page!.DisplayAlertAsync("Информация", "Ваши настройки сохранены", "ОК");
+    }
+
+    private async Task ShowWarning()
+    {
+        await Application.Current!.Windows[0].Page!.DisplayAlertAsync("Предупреждение", "Временные файлы удалены неправильно", "ОК");
+    }
+
+    private async Task ShowError()
+    {
+        await Application.Current!.Windows[0].Page!.DisplayAlertAsync("Ошибка", "Приложение обнаружило неизвестную ошибку", "ОК");
+    }
+}

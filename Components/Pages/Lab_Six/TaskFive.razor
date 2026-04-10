@@ -1,0 +1,49 @@
+﻿@page "/lab6/task5"
+@using System.IO
+
+<a href="/labSix">⬅ Назад к меню</a>
+<hr />
+
+<div style="background-color: #e1e1e1; padding: 5px; border-bottom: 1px solid #ccc; display: flex; gap: 15px;">
+    <div style="font-weight: bold; padding-right: 10px; border-right: 1px solid #999;">File:</div>
+    <button @onclick="OpenDoc" style="border: none; background: none; cursor: pointer;">Open</button>
+    <button @onclick="SaveDoc" style="border: none; background: none; cursor: pointer;">Save</button>
+    <button @onclick="CloseDoc" style="border: none; background: none; cursor: pointer;">Close</button>
+</div>
+
+<div style="padding: 10px; height: calc(100vh - 100px);">
+    <textarea @bind="textContent" style="width: 100%; height: 100%; resize: none; font-family: Consolas, monospace;"></textarea>
+</div>
+
+@code {
+    private string textContent = "";
+    private string currentPath = "";
+
+    private async Task OpenDoc()
+    {
+        var result = await FilePicker.Default.PickAsync();
+        if (result != null)
+        {
+            currentPath = result.FullPath;
+            textContent = await File.ReadAllTextAsync(currentPath);
+        }
+    }
+
+    private async Task SaveDoc()
+    {
+        if (string.IsNullOrEmpty(currentPath))
+        {
+            var docs = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            currentPath = Path.Combine(docs, "NewDocument.txt");
+        }
+
+        await File.WriteAllTextAsync(currentPath, textContent);
+        await Application.Current!.Windows[0].Page!.DisplayAlertAsync("Успех", $"Файл сохранен:\n{currentPath}", "ОК");
+    }
+
+    private void CloseDoc()
+    {
+        textContent = "";
+        currentPath = "";
+    }
+}

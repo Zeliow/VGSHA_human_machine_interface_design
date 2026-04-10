@@ -1,0 +1,42 @@
+﻿@page "/lab3/task3"
+
+<a href="/LabThree">⬅ Назад к меню</a>
+<hr />
+
+<div style="display: flex; gap: 20px;">
+    <div style="display: flex; flex-direction: column; width: 100px;">
+
+        <label style="background-color: @(selectedPerson == "Вася" ? "white" : "#e0e0e0"); border: 1px solid #aaa; padding: 10px; text-align: center; cursor: pointer;">
+            <input type="radio" name="person" value="Вася" @onchange='() => selectedPerson = "Вася"' style="display: none;" />
+            Вася
+        </label>
+
+        <label style="background-color: @(selectedPerson == "Петя" ? "white" : "#e0e0e0"); 
+            border: 1px solid #aaa; border-top: none; padding: 10px; text-align: center; cursor: pointer;">
+            <input type="radio" name="person" value="Петя" @onchange='() => selectedPerson = "Петя"' style="display: none;" />
+            Петя
+        </label>
+
+        <label style="background-color: @(selectedPerson == "Маша" ? "white" : "#e0e0e0"); 
+            border: 1px solid #aaa; border-top: none; padding: 10px; text-align: center; cursor: pointer;">
+            <input type="radio" name="person" value="Маша" @onchange='() => selectedPerson = "Маша"' style="display: none;" />
+            Маша
+        </label>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: center; font-size: 18px;">
+        @GetPhone(selectedPerson)
+    </div>
+</div>
+
+@code {
+    private string selectedPerson = "";
+
+    private string GetPhone(string name) => name switch
+    {
+        "Вася" => "+4 9087654321",
+        "Петя" => "+4 1234567890",
+        "Маша" => "+4 5555555555",
+        _ => ""
+    };
+}

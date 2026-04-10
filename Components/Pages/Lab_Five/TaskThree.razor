@@ -1,0 +1,30 @@
+﻿@page "/lab5/task3"
+
+<a href="/LabFive">⬅ Назад к меню</a>
+<hr />
+
+<div style="display: flex; flex-direction: column; width: 250px; gap: 10px;">
+    <input type="text" @bind="inputText" placeholder="Введите текст..." />
+    <button @onclick="AddItem">Добавить</button>
+
+    <select size="8">
+        @foreach (var item in listItems)
+        {
+            <option>@item</option>
+        }
+    </select>
+</div>
+
+@code {
+    private string inputText = "";
+    private List<string> listItems = new List<string>();
+
+    private void AddItem()
+    {
+        if (!string.IsNullOrWhiteSpace(inputText))
+        {
+            listItems.Add(inputText);
+            inputText = "";
+        }
+    }
+}

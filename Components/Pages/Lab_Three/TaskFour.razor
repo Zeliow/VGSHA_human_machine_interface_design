@@ -1,0 +1,43 @@
+﻿@page "/lab3/task4"
+
+<a href="/LabThree">⬅ Назад к меню</a>
+<hr />
+
+<div style="display: flex; border: 2px solid #5f9ea0; width: 300px; height: 200px;">
+
+    <div style="flex: 1; padding: 10px; background-color: #f0f0f0; border-right: 1px solid #ccc; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+            <div><input type="checkbox" @bind="cBlack" /> black</div>
+            <div><input type="checkbox" @bind="cGreen" /> green</div>
+            <div><input type="checkbox" @bind="cBlue" /> blue</div>
+            <div><input type="checkbox" @bind="cRed" /> red</div>
+            <div><input type="checkbox" @bind="cWhite" /> white</div>
+        </div>
+        <button @onclick="PrintColors" style="margin-top: 10px;">Print</button>
+    </div>
+
+    <div style="flex: 1; padding: 10px; background-color: white;">
+        @resultText
+    </div>
+</div>
+
+@code {
+    // Аналоги BooleanVar
+    private bool cBlack, cGreen, cBlue, cRed, cWhite;
+    private string resultText = "";
+
+    private void PrintColors()
+    {
+        var selected = new List<string>();
+        if (cBlack) selected.Add("black");
+        if (cGreen) selected.Add("green");
+        if (cBlue) selected.Add("blue");
+        if (cRed) selected.Add("red");
+        if (cWhite) selected.Add("white");
+
+        if (selected.Count > 0)
+            resultText = string.Join(", ", selected) + ".";
+        else
+            resultText = "Please choose the color";
+    }
+}

@@ -1,0 +1,38 @@
+﻿@page "/lab6/task4"
+
+<a href="/LabSix">⬅ Назад к меню</a>
+<hr />
+
+<button @onclick="OpenFile">Выбрать файл</button>
+
+<p style="margin-top: 15px;">Выбранный путь: <b>@filePath</b></p>
+
+@code {
+    private string filePath = "Файл не выбран";
+
+    private async Task OpenFile()
+    {
+        try
+        {
+            var customFileType = new FilePickerFileType(new Dictionary<DevicePlatform, IEnumerable<string>>
+            {
+                { DevicePlatform.WinUI, new[] { ".txt", ".jpg", ".png", ".gif" } },
+            });
+
+            var result = await FilePicker.Default.PickAsync(new PickOptions
+            {
+                PickerTitle = "Выберите файл",
+                FileTypes = customFileType
+            });
+
+            if (result != null)
+            {
+                filePath = result.FullPath;
+            }
+        }
+        catch (Exception ex)
+        {
+            await Application.Current!.Windows[0].Page!.DisplayAlertAsync("Ошибка", ex.Message, "ОК");
+        }
+    }
+}

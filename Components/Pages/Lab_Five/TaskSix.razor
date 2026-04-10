@@ -1,0 +1,60 @@
+﻿@page "/lab5/task6"
+
+<a href="/LabFive">⬅ Назад к меню</a>
+<hr />
+
+<div style="display: flex; align-items: center; gap: 10px;">
+    
+    <select multiple size="10" @bind="selectedLeft" style="width: 150px;">
+        @foreach (var item in leftList)
+        {
+            <option value="@item">@item</option>
+        }
+    </select>
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button @onclick="MoveRight" style="padding: 5px 15px;"> &gt;&gt;&gt; </button>
+        <button @onclick="MoveLeft" style="padding: 5px 15px;"> &lt;&lt;&lt; </button>
+    </div>
+
+    <select multiple size="10" @bind="selectedRight" style="width: 150px;">
+        @foreach (var item in rightList)
+        {
+            <option value="@item">@item</option>
+        }
+    </select>
+
+</div>
+
+@code {
+    private List<string> leftList = new List<string>
+    {
+        "apple", "bananas", "carrot", "bread",
+        "butter", "meat", "potato", "pineapple"
+    };
+    
+    private List<string> rightList = new List<string>();
+
+    private string[] selectedLeft = Array.Empty<string>();
+    private string[] selectedRight = Array.Empty<string>();
+
+    private void MoveRight()
+    {
+        foreach (var item in selectedLeft)
+        {
+            rightList.Add(item);
+            leftList.Remove(item);
+        }
+        selectedLeft = Array.Empty<string>(); 
+    }
+
+    private void MoveLeft()
+    {
+        foreach (var item in selectedRight)
+        {
+            leftList.Add(item);
+            rightList.Remove(item);
+        }
+        selectedRight = Array.Empty<string>();
+    }
+}

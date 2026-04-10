@@ -1,0 +1,14 @@
+﻿@page "/lab1/task4"
+
+<a href="/LabOne">⬅ Назад к меню</a>
+<hr />
+
+<label style="text-align: center; display: block; width: 100%;">
+    @($"{FIO}, {Course} курс, группа {Group}")
+</label>
+
+@code {
+    string FIO = "Николаев Кирилл Игоревич";
+    string Course = "4";
+    string Group = "ПИ-41";
+}

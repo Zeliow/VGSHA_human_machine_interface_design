@@ -1,0 +1,55 @@
+﻿@page "/lab5/task5"
+
+<a href="/LabFive">⬅ Назад к меню</a>
+<hr />
+
+<div style="display: flex; gap: 20px;">
+    
+    <select multiple size="8" @bind="selectedItems" style="width: 150px;">
+        @foreach (var item in listItems)
+        {
+            <option value="@item">@item</option>
+        }
+    </select>
+
+    <div style="display: flex; flex-direction: column; gap: 5px;">
+        <button @onclick="PopulateList">Добавить элемент</button>
+        <button @onclick="PrintSelected">Напечатать выделенные элементы</button>
+        <button @onclick="DeleteSelected">Удалить выделенные элементы</button>
+    </div>
+
+    <textarea @bind="textAreaContent" rows="8" cols="25"></textarea>
+</div>
+
+@code {
+    private List<string> listItems = new List<string>();
+    private string[] selectedItems = Array.Empty<string>();
+    private string textAreaContent = "";
+
+    private void PopulateList()
+    {
+        listItems = new List<string> { "первый", "второй", "третий", "четвертый", "пятый", "шестой" };
+        selectedItems = Array.Empty<string>();
+    }
+
+    private void PrintSelected()
+    {
+        textAreaContent = "";
+        foreach (var selected in selectedItems)
+        {
+            int index = listItems.IndexOf(selected);
+            textAreaContent += $"Индекс: {index}, Значение: {selected}\n";
+        }
+    }
+
+    private void DeleteSelected()
+    {
+        foreach (var selected in selectedItems)
+        {
+            listItems.Remove(selected);
+        }
+
+        selectedItems = Array.Empty<string>();
+        textAreaContent = "";
+    }
+}

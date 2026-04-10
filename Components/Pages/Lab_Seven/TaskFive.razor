@@ -1,0 +1,26 @@
+﻿@page "/lab7/task5"
+
+<a href="/LabFive">⬅ Назад</a>
+<hr />
+<button @onclick="ChangeConfig">Изменить параметры (itemconfig)</button>
+
+<svg width="600" height="150" style="background: white; border: 1px solid black; margin-top: 10px;">
+    <line x1="10" y1="40" x2="100" y2="40" stroke="black" stroke-width="@lineThickness" />
+
+    <rect x="150" y="50" width="50" height="30" fill="@rectColor" />
+
+    <ellipse cx="300" cy="65" rx="@ovalRadiusX" ry="15" fill="green" />
+</svg>
+
+@code {
+    private int lineThickness = 1;
+    private string rectColor = "blue";
+    private int ovalRadiusX = 30;
+
+    private void ChangeConfig()
+    {
+        lineThickness = 5;
+        rectColor = "red";
+        ovalRadiusX = 60;
+    }
+}

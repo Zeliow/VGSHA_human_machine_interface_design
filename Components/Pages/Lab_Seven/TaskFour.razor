@@ -1,0 +1,25 @@
+﻿@page "/lab7/task4"
+
+<a href="/LabSeven">⬅ Назад</a>
+<hr />
+
+<div style="display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; width: 600px;">
+    <button @onclick="() => rectY -= 10">Вверх</button>
+    <button @onclick="() => rectY += 10">Вниз</button>
+    <button @onclick="() => rectX -= 10">Влево</button>
+    <button @onclick="() => rectX += 10">Вправо</button>
+    <button @onclick="() => { rectX = 0; rectY = 0; }">Левый верхний</button>
+    <button @onclick="() => { rectX = 550; rectY = 0; }">Правый верхний</button>
+    <button @onclick="() => { rectX = 0; rectY = 370; }">Левый нижний</button>
+    <button @onclick="() => { rectX = 550; rectY = 370; }">Правый нижний</button>
+    <button @onclick="() => { rectX = 275; rectY = 185; }">В центр</button>
+</div>
+
+<svg width="600" height="400" style="background: white; border: 1px solid black;">
+    <rect x="@rectX" y="@rectY" width="50" height="30" fill="blue" />
+</svg>
+
+@code {
+    private double rectX = 150;
+    private double rectY = 50;
+}

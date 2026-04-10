@@ -1,0 +1,19 @@
+﻿@page "/labThree"
+@inject NavigationManager Navigation
+
+<h3>Лабораторная работа 3: Radiobutton и Checkbutton</h3>
+<p>Выберите задание для проверки:</p>
+
+<button @onclick='() => Navigation.NavigateTo("/lab3/task1")'>Задание 1: Независимые пустые радиокнопки</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab3/task2")'>Задание 2: Радиокнопки с полем ввода</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab3/task3")'>Задание 3: Радиокнопки без индикатора</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab3/task4")'>Задание 4: Флажки цветов</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab3/task5")'>Задание 5: Тест с флажками</button>

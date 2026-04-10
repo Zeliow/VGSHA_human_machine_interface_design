@@ -1,0 +1,45 @@
+﻿@page "/lab5/task4"
+
+<a href="/LabFive">⬅ Назад к меню</a>
+<hr />
+
+<div style="display: flex; gap: 20px;">
+    <select size="8" style="width: 150px; overflow-y: auto;">
+        @foreach (var item in listItems)
+        {
+            <option>@item</option>
+        }
+    </select>
+
+    <div style="display: flex; flex-direction: column; gap: 5px;">
+        <button @onclick="PopulateList">Добавить элемент</button>
+        <button @onclick="PrintAllToConsole">Печатать в консоль</button>
+        <button @onclick="PrintAllToField">Печатать в поле</button>
+    </div>
+
+    <textarea @bind="textAreaContent" rows="8" cols="20"></textarea>
+</div>
+
+@code {
+    private List<string> listItems = new List<string>();
+    private string textAreaContent = "";
+
+    private void PopulateList()
+    {
+        listItems = new List<string> { "первый", "второй", "третий", "четвертый", "пятый", "шестой" };
+    }
+
+    private void PrintAllToConsole()
+    {
+        Console.WriteLine("--- Элементы списка ---");
+        foreach (var item in listItems)
+        {
+            Console.WriteLine(item);
+        }
+    }
+
+    private void PrintAllToField()
+    {
+        textAreaContent = string.Join("\n", listItems);
+    }
+}

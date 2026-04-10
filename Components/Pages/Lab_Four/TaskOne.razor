@@ -1,0 +1,19 @@
+﻿@page "/lab4/task1"
+
+<a href="/LabFour">⬅ Назад к меню</a>
+<hr />
+
+<div style="display: flex; flex-direction: column; width: 400px; gap: 10px;">
+    <textarea @bind="textAreaContent" rows="5" style="resize: none;"></textarea>
+
+    <button @onclick="AddText" style="align-self: center; padding: 5px 20px;">Add</button>
+</div>
+
+@code {
+    private string textAreaContent = "Hello.....";
+
+    private void AddText()
+    {
+        textAreaContent += "This is a new text!";
+    }
+}

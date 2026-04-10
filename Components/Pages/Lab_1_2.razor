@@ -1,0 +1,22 @@
+﻿@page "/labTwo"
+@inject NavigationManager Navigation
+
+<h3>Лабораторная работа 2: Менеджеры геометрии и группировки</h3>
+<p>Выберите задание для проверки:</p>
+
+<button @onclick='() => Navigation.NavigateTo("/lab2/task1")'>Задание 1: Frame</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab2/task2")'>Задание 2: LabelFrame</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab2/task3")'>Задание 3: PanedWindow</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab2/task4")'>Задание 4: Менеджер Pack</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab2/task5")'>Задание 5: Менеджер Grid</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab2/task6")'>Задание 6: Менеджер Place</button>

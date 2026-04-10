@@ -1,0 +1,40 @@
+﻿@page "/lab7/task2"
+
+<a href="/LabSeven">⬅ Назад</a>
+<hr />
+<button @onclick="DeleteFirstElements">Удалить первые элементы</button>
+
+<svg width="600" height="400" style="background: white; border: 1px solid black; margin-top: 10px;">
+    @if (showLine1)
+    {
+        <line x1="10" y1="20" x2="100" y2="20" stroke="black" />
+    }
+    <line x1="10" y1="40" x2="100" y2="40" stroke="black" />
+
+    @if (showRect1)
+    {
+        <rect x="150" y="10" width="50" height="30" fill="blue" />
+    }
+    <rect x="150" y="50" width="50" height="30" fill="blue" />
+
+    @if (showOval1)
+    {
+        <ellipse cx="300" cy="25" rx="30" ry="15" fill="green" />
+    }
+    <ellipse cx="300" cy="65" rx="30" ry="15" fill="green" />
+
+    @if (showText1)
+    {
+        <text>Текст 1</text>
+    }
+    <text x="400" y="65" fill="black">Текст 2</text>
+</svg>
+
+@code {
+    private bool showLine1 = true, showRect1 = true, showOval1 = true, showText1 = true;
+
+    private void DeleteFirstElements()
+    {
+        showLine1 = showRect1 = showOval1 = showText1 = false;
+    }
+}

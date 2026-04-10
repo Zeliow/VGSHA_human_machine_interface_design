@@ -1,0 +1,16 @@
+﻿@page "/LabSix"
+@inject NavigationManager Navigation
+
+<h3>Лабораторная работа 6: Диалоговые окна и Menu</h3>
+<p>Выберите задание для проверки:</p>
+
+<button @onclick='() => Navigation.NavigateTo("/lab6/task1")'>Задание 1: Окна с информацией</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab6/task2")'>Задание 2 и 3: Окна с вопросом</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab6/task4")'>Задание 4: Выбор файла</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab6/task5")'>Задание 5: Блокнот (Текстовый редактор)</button>

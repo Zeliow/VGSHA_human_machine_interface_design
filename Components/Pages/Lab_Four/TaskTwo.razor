@@ -1,0 +1,31 @@
+﻿@page "/lab4/task2"
+
+<a href="/LabFour">⬅ Назад к меню</a>
+<hr />
+
+<div style="display: flex; flex-direction: column; width: 400px; gap: 10px;">
+    <textarea @bind="textAreaContent" rows="5" style="resize: none;"></textarea>
+
+    <div style="display: flex; justify-content: center; gap: 10px;">
+        <button @onclick="CopyAllText">Copy all</button>
+        <button @onclick="PasteText">Paste</button>
+    </div>
+</div>
+
+@code {
+    private string textAreaContent = "Some text...Some text...Some text...\nSome text...Some text...";
+
+    private async Task CopyAllText()
+    {
+        await Microsoft.Maui.ApplicationModel.DataTransfer.Clipboard.Default.SetTextAsync(textAreaContent);
+    }
+
+    private async Task PasteText()
+    {
+        if (Microsoft.Maui.ApplicationModel.DataTransfer.Clipboard.Default.HasText)
+        {
+            var textToPaste = await Microsoft.Maui.ApplicationModel.DataTransfer.Clipboard.Default.GetTextAsync();
+            textAreaContent += textToPaste;
+        }
+    }
+}

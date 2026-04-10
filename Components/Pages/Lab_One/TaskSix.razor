@@ -1,0 +1,18 @@
+﻿@page "/lab1/task6"
+
+<a href="/LabOne">⬅ Назад к меню</a>
+<hr />
+
+<label>@welcomeText</label>
+<input type="text" @bind="inputText" />
+<button @onclick="ClickButton">Нажми меня</button>
+
+@code {
+    string welcomeText = "Привет!";
+    string inputText = "";
+
+    void ClickButton()
+    {
+        welcomeText = "Добро пожаловать, " + inputText;
+    }
+}

@@ -1,0 +1,58 @@
+﻿@page "/lab4/task4"
+@inject IJSRuntime JS
+
+<a href="/LabFour">⬅ Назад к меню</a>
+<hr />
+
+<script>
+    window.textHelper = {
+        getSelection: function(id) {
+            let el = document.getElementById(id);
+            return el.value.substring(el.selectionStart, el.selectionEnd);
+        },
+        pasteAtCursor: function(id, text) {
+            let el = document.getElementById(id);
+            el.setRangeText(text, el.selectionStart, el.selectionEnd, 'end');
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+    };
+</script>
+
+<div style="display: flex; flex-direction: column; width: 450px; gap: 10px;">
+    <textarea id="myTextArea4" @bind="textAreaContent" rows="4"></textarea>
+
+    <div style="display: flex; justify-content: center; gap: 10px;">
+        <button @onclick="CopySelection">Copy</button>
+        <button @onclick="CutSelection">Cut</button>
+        <button @onclick="PasteAtCursor">Paste</button>
+    </div>
+</div>
+
+@code {
+    private string textAreaContent = "Some ...me text...text";
+
+    private async Task CopySelection()
+    {
+        var selected = await JS.InvokeAsync<string>("textHelper.getSelection", "myTextArea4");
+        await Microsoft.Maui.ApplicationModel.DataTransfer.Clipboard.Default.SetTextAsync(selected);
+    }
+
+    private async Task CutSelection()
+    {
+        var selected = await JS.InvokeAsync<string>("textHelper.getSelection", "myTextArea4");
+        if (!string.IsNullOrEmpty(selected))
+        {
+            await Microsoft.Maui.ApplicationModel.DataTransfer.Clipboard.Default.SetTextAsync(selected);
+            await JS.InvokeVoidAsync("textHelper.pasteAtCursor", "myTextArea4", "");
+        }
+    }
+
+    private async Task PasteAtCursor()
+    {
+        if (Microsoft.Maui.ApplicationModel.DataTransfer.Clipboard.Default.HasText)
+        {
+            var text = await Microsoft.Maui.ApplicationModel.DataTransfer.Clipboard.Default.GetTextAsync();
+            await JS.InvokeVoidAsync("textHelper.pasteAtCursor", "myTextArea4", text);
+        }
+    }
+}

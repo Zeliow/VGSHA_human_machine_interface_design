@@ -1,0 +1,23 @@
+﻿@page "/lab3/task1"
+
+<a href="/LabThree">⬅ Назад к меню</a>
+<hr />
+
+<div>
+    <input type="radio" id="r1" name="group1" value="1" @onchange="() => selectedValue = 1" />
+    <label for="r1">Первая</label>
+</div>
+<div>
+    <input type="radio" id="r2" name="group1" value="2" @onchange="() => selectedValue = 2" />
+    <label for="r2">Вторая</label>
+</div>
+<div>
+    <input type="radio" id="r3" name="group1" value="3" @onchange="() => selectedValue = 3" />
+    <label for="r3">Третья</label>
+</div>
+
+<p style="margin-top: 15px;">Значение переменной (IntVar): @(selectedValue?.ToString() ?? "Пусто")</p>
+
+@code {
+    private int? selectedValue = null;
+}

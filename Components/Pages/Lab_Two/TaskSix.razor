@@ -1,0 +1,26 @@
+﻿@page "/lab2/task6"
+
+<a href="/LabTwo">⬅ Назад к меню</a>
+<hr />
+
+<p>6.1 Абсолютное позиционирование (x, y) - Окно 400x400:</p>
+<div style="position: relative; width: 400px; height: 400px; background-color: #eee; border: 1px solid black;">
+    <button style="position: absolute; top: 0; left: 0;">top left</button>
+    <button style="position: absolute; top: 0; right: 0;">top right</button>
+    <button style="position: absolute; top: 185px; left: 170px;">center</button>
+    <button style="position: absolute; bottom: 0; left: 0;">bottom left</button>
+    <button style="position: absolute; bottom: 0; right: 0;">bottom right</button>
+</div>
+
+<p>6.2 Относительное позиционирование (relx, rely) - Окно 600x300:</p>
+<div style="position: relative; width: 600px; height: 300px; background-color: #eee; border: 1px solid black; resize: both; overflow: hidden;">
+    <button style="position: absolute; top: 0; left: 50%; transform: translateX(-50%);">top</button>
+
+    <button style="position: absolute; top: 50%; left: 0; transform: translateY(-50%);">left</button>
+
+    <button style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">center</button>
+
+    <button style="position: absolute; top: 50%; right: 0; transform: translateY(-50%);">right</button>
+
+    <button style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);">bottom</button>
+</div>

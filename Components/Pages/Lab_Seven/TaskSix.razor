@@ -1,0 +1,67 @@
+﻿@page "/lab7/task6"
+
+<a href="/LabSeven">⬅ Назад к меню</a>
+<hr />
+
+<div style="display: flex; gap: 10px; margin-bottom: 10px;">
+    <button @onclick="PrintAllTags">Получить список тегов</button>
+    <button @onclick="FindById">Идентификаторы по тегу 'group1'</button>
+    <button @onclick="RemoveTag">Удалить тег у элемента 1</button>
+    <button @onclick="ChangeParamsByTag">Параметры по тегу 'group1'</button>
+</div>
+
+<pre style="background: #eee; padding: 10px;">@consoleOutput</pre>
+
+<svg width="600" height="150" style="background: white; border: 1px solid black;">
+    @foreach (var s in shapes)
+    {
+        <rect x="@s.X" y="50" width="40" height="40" fill="@s.Color" />
+    }
+</svg>
+
+@code {
+    class ShapeData
+    {
+        public int Id { get; set; }
+        public int X { get; set; }
+        public string Color { get; set; } = "gray";
+        public List<string> Tags { get; set; } = new();
+    }
+
+    private List<ShapeData> shapes = new();
+    private string consoleOutput = "";
+
+    protected override void OnInitialized()
+    {
+        shapes.Add(new ShapeData { Id = 1, X = 50, Tags = new() { "group1", "rect" } });
+        shapes.Add(new ShapeData { Id = 2, X = 150, Tags = new() { "group1", "rect" } });
+        shapes.Add(new ShapeData { Id = 3, X = 250, Tags = new() { "group2", "rect" } });
+    }
+
+    private void PrintAllTags()
+    {
+        var allTags = shapes.SelectMany(s => s.Tags).Distinct();
+        consoleOutput = "Все теги: " + string.Join(", ", allTags);
+    }
+
+    private void FindById()
+    {
+        var ids = shapes.Where(s => s.Tags.Contains("group1")).Select(s => s.Id);
+        consoleOutput = "ID элементов 'group1': " + string.Join(", ", ids);
+    }
+
+    private void RemoveTag()
+    {
+        shapes.First(s => s.Id == 1).Tags.Remove("group1");
+        consoleOutput = "Тег 'group1' удален у элемента 1. Нажмите 'Идентификаторы...' для проверки.";
+    }
+
+    private void ChangeParamsByTag()
+    {
+        foreach (var s in shapes.Where(s => s.Tags.Contains("group1")))
+        {
+            s.Color = "purple";
+        }
+        consoleOutput = "Цвет элементов с тегом 'group1' изменен.";
+    }
+}

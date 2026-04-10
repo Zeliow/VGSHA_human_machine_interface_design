@@ -1,0 +1,43 @@
+﻿@page "/lab2/task4"
+
+<a href="/LabTwo">⬅ Назад к меню</a>
+<hr />
+
+<p>1. Сверху вниз (TOP):</p>
+<div style="border: 1px solid black; height: 100px; display: flex; flex-direction: column; align-items: center;">
+    <button>1</button><button>2</button><button>3</button>
+</div>
+
+<p>2. Снизу вверх (BOTTOM):</p>
+<div style="border: 1px solid black; height: 100px; display: flex; flex-direction: column-reverse; align-items: center;">
+    <button>3</button><button>2</button><button>1</button>
+</div>
+
+<p>3. Слева направо (LEFT):</p>
+<div style="border: 1px solid black; height: 50px; display: flex; justify-content: flex-start; align-items: center;">
+    <button>1</button><button>2</button><button>3</button>
+</div>
+
+<p>4. Справа налево (RIGHT):</p>
+<div style="border: 1px solid black; height: 50px; display: flex; justify-content: flex-end; align-items: center; flex-direction: row-reverse;">
+    <button>3</button><button>2</button><button>1</button>
+</div>
+
+<p>5. Итоговый интерфейс:</p>
+<div style="border: 1px solid black; width: 400px; height: 200px; position: relative; background-color: #f0f0f0;">
+    <div style="position: absolute; top: 0; width: 100%; text-align: center;">
+        <button style="background: red; color: white;">One</button>
+    </div>
+    <div style="position: absolute; top: 25px; width: 100%; background: green; text-align: center;">
+        Two
+    </div>
+    <div style="position: absolute; top: 45px; bottom: 0; left: 0; background: blue; color: yellow; width: 50px; display: flex; align-items: center; justify-content: center;">
+        Three
+    </div>
+    <div style="position: absolute; right: 0; top: 50%; transform: translateY(-50%);">
+        <button style="background: purple; color: white;">Four</button>
+    </div>
+    <div style="position: absolute; bottom: 0; width: 100%; text-align: center;">
+        <button style="background: blue; color: pink;">Five</button>
+    </div>
+</div>

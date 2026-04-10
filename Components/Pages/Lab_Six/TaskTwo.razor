@@ -1,0 +1,20 @@
+﻿@page "/lab6/task2"
+
+<a href="/LabSix">⬅ Назад к меню</a>
+<hr />
+
+<button @onclick="AskQuestion">Подтвердить операцию</button>
+
+@code {
+    private async Task AskQuestion()
+    {
+        bool result = await Application.Current!.Windows[0].Page!.DisplayAlertAsync("Подтверждение операции", "Подтвердить операцию?", "Да", "Нет");
+
+        Console.WriteLine($"Ответ пользователя: {result}");
+
+        if (result)
+            await Application.Current!.Windows[0].Page!.DisplayAlertAsync("Результат", "Операция подтверждена", "ОК");
+        else
+            await Application.Current!.Windows[0].Page!.DisplayAlertAsync("Результат", "Операция отменена", "ОК");
+    }
+}

@@ -1,0 +1,28 @@
+﻿@page "/lab5/task2"
+
+<a href="/LabFive">⬅ Назад к меню</a>
+<hr />
+
+<div style="display: flex; gap: 10px; align-items: flex-start;">
+    <select @bind="selectedLang" size="5" style="width: 150px;">
+        <option value="Python">Python</option>
+        <option value="C#">C#</option>
+        <option value="JavaScript">JavaScript</option>
+        <option value="Java">Java</option>
+        <option value="C++">C++</option>
+    </select>
+
+    <button @onclick="PrintToConsole">Печать в консоль</button>
+</div>
+
+@code {
+    private string selectedLang = "";
+
+    private void PrintToConsole()
+    {
+        if (!string.IsNullOrEmpty(selectedLang))
+        {
+            Console.WriteLine($"Выбранный язык: {selectedLang}");
+        }
+    }
+}

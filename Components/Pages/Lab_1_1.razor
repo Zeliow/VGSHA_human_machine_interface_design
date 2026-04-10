@@ -1,0 +1,16 @@
+﻿@page "/LabOne"
+@inject NavigationManager Navigation
+
+<h3>Лабораторная работа 1: Знакомство с базовыми элементами</h3>
+<p>Выберите задание для проверки:</p>
+
+<button @onclick='() => Navigation.NavigateTo("/lab1/task3")'>Задание 3: Метки (Label)</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab1/task4")'>Задание 4: Представление (ФИО)</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab1/task5")'>Задание 5: Кнопки (Button)</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab1/task6")'>Задание 6: Текстовое поле (Entry)</button>

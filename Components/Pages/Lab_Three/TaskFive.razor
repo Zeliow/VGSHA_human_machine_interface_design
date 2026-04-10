@@ -1,0 +1,42 @@
+﻿@page "/lab3/task5"
+
+<a href="/LabThree">⬅ Назад к меню</a>
+<hr />
+
+<div style="width: 350px; text-align: center;">
+    <div>Сколько будет: 1 + 1 =</div>
+
+    <div style="text-align: left; margin: 10px 0;">
+        <div><input type="checkbox" @bind="ans1" /> 11, для строчного типа данных</div>
+        <div><input type="checkbox" @bind="ans2" /> 5, цена с надбавкой для рыночной экономики</div>
+        <div><input type="checkbox" @bind="ans3" /> 10, для чисел двоичной системы счисления</div>
+        <div><input type="checkbox" @bind="ans4" /> 2, для чисел троичной системы счисления и выше</div>
+    </div>
+
+    <button @onclick="CheckTest">Проверить</button>
+
+    <div style="margin-top: 10px;">
+        @statusMessage
+    </div>
+</div>
+
+@code {
+    private bool ans1, ans2, ans3, ans4;
+    private string statusMessage = "Выберите ответы, которые считаете верными";
+
+    private void CheckTest()
+    {
+        if (ans2)
+        {
+            statusMessage = "ошибка";
+        }
+        else if (ans1 && ans3 && ans4)
+        {
+            statusMessage = "Верно!";
+        }
+        else
+        {
+            statusMessage = "ответ не полный";
+        }
+    }
+}

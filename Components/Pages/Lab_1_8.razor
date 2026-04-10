@@ -1,0 +1,187 @@
+﻿@page "/LabEight"
+@using Microsoft.Data.Sqlite
+@using System.IO
+
+<a href="/lab8">⬅ Назад к меню</a>
+<hr />
+
+<div style="display: flex; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 10px; width: 300px;">
+        <h4>Управление продажами</h4>
+
+        <input type="text" @bind="saleCode" placeholder="Код продажи (ID)" />
+        <input type="text" @bind="productName" placeholder="Наименование товара" />
+        <input type="text" @bind="saleDate" placeholder="Дата продажи (ДД.ММ.ГГГГ)" />
+        <input type="number" @bind="quantity" placeholder="Количество (шт.)" />
+        <input type="number" @bind="retailPrice" placeholder="Цена розничная (руб.)" />
+
+        <button @onclick="AddRecord" style="background-color: lightgreen;">Добавить (Insert)</button>
+        <button @onclick="UpdateRecord" style="background-color: lightblue;">Обновить по Коду (Update)</button>
+        <button @onclick="DeleteRecord" style="background-color: lightcoral;">Удалить по Коду (Delete)</button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; flex: 1; gap: 10px;">
+        <button @onclick="LoadData">Прочитать базу данных (Select)</button>
+        <textarea @bind="consoleOutput" style="width: 100%; height: 300px; resize: none; font-family: monospace;" readonly></textarea>
+    </div>
+</div>
+
+@code {
+    private string saleCode = "";
+    private string productName = "";
+    private string saleDate = "";
+    private string quantity = "";
+    private string retailPrice = "";
+
+    private string consoleOutput = "Нажмите 'Прочитать базу данных'...";
+
+    private string dbPath = Path.Combine(FileSystem.AppDataDirectory, "lab8_sales.db");
+
+    protected override void OnInitialized() => InitializeDatabase();
+
+    private SqliteConnection GetConnection()
+    {
+        return new SqliteConnection($"Data Source={dbPath}");
+    }
+
+    private void InitializeDatabase()
+    {
+        using var connection = GetConnection();
+        connection.Open();
+
+        var createCmd = connection.CreateCommand();
+        createCmd.CommandText = @"
+            CREATE TABLE IF NOT EXISTS Sales (
+                SaleCode TEXT PRIMARY KEY,
+                ProductName TEXT,
+                SaleDate TEXT,
+                Quantity INTEGER,
+                RetailPrice REAL
+            )";
+        createCmd.ExecuteNonQuery();
+
+        var countCmd = connection.CreateCommand();
+        countCmd.CommandText = "SELECT COUNT(*) FROM Sales";
+        long count = (long)countCmd.ExecuteScalar()!;
+
+        if (count == 0)
+        {
+            var insertCmd = connection.CreateCommand();
+            insertCmd.CommandText = @"
+                INSERT INTO Sales (SaleCode, ProductName, SaleDate, Quantity, RetailPrice) VALUES
+                ('1', 'Монитор LG', '10.04.2026', 2, 15000.0),
+                ('2', 'Клавиатура', '11.04.2026', 5, 2500.0),
+                ('3', 'Мышь беспроводная', '11.04.2026', 10, 1200.0)";
+            insertCmd.ExecuteNonQuery();
+        }
+    }
+
+    private void LoadData()
+    {
+        consoleOutput = "";
+        using var connection = GetConnection();
+        connection.Open();
+
+        var selectCmd = connection.CreateCommand();
+        selectCmd.CommandText = "SELECT * FROM Sales";
+
+        using var reader = selectCmd.ExecuteReader();
+        while (reader.Read())
+        {
+            consoleOutput += $"Код: {reader.GetString(0)} | " +
+                             $"Товар: {reader.GetString(1)} | " +
+                             $"Дата: {reader.GetString(2)} | " +
+                             $"Кол-во: {reader.GetInt32(3)} шт. | " +
+                             $"Цена: {reader.GetDouble(4)} руб.\n";
+        }
+
+        if (string.IsNullOrEmpty(consoleOutput))
+            consoleOutput = "База данных пуста.";
+    }
+
+    private async Task AddRecord()
+    {
+        if (string.IsNullOrWhiteSpace(saleCode) || string.IsNullOrWhiteSpace(productName) ||
+            string.IsNullOrWhiteSpace(saleDate))
+        {
+            await Application.Current!.Windows[0].Page!.DisplayAlertAsync("Ошибка", "Заполните основные поля (Код, Название, Дата)!", "ОК");
+            return;
+        }
+
+        using var connection = GetConnection();
+        connection.Open();
+
+        var insertCmd = connection.CreateCommand();
+        insertCmd.CommandText = @"
+            INSERT INTO Sales (SaleCode, ProductName, SaleDate, Quantity, RetailPrice)
+            VALUES ($code, $name, $date, $qty, $price)";
+
+        insertCmd.Parameters.AddWithValue("$code", saleCode);
+        insertCmd.Parameters.AddWithValue("$name", productName);
+        insertCmd.Parameters.AddWithValue("$date", saleDate);
+        insertCmd.Parameters.AddWithValue("$qty", int.TryParse(quantity, out var q) ? q : 0);
+        insertCmd.Parameters.AddWithValue("$price", double.TryParse(retailPrice, out var p) ? p : 0);
+
+        try
+        {
+            insertCmd.ExecuteNonQuery();
+            ClearFields();
+            LoadData();
+        }
+        catch (Exception ex)
+        {
+            await Application.Current!.Windows[0].Page!.DisplayAlertAsync("Ошибка БД", ex.Message, "ОК");
+        }
+    }
+
+    private async Task UpdateRecord()
+    {
+        if (string.IsNullOrWhiteSpace(saleCode))
+        {
+            await Application.Current!.Windows[0].Page!.DisplayAlertAsync("Ошибка", "Укажите 'Код продажи' для обновления!", "ОК");
+            return;
+        }
+
+        using var connection = GetConnection();
+        connection.Open();
+
+        var updateCmd = connection.CreateCommand();
+        updateCmd.CommandText = @"
+            UPDATE Sales
+            SET ProductName = $name, Quantity = $qty, RetailPrice = $price
+            WHERE SaleCode = $code";
+
+        updateCmd.Parameters.AddWithValue("$code", saleCode);
+        updateCmd.Parameters.AddWithValue("$name", productName);
+        updateCmd.Parameters.AddWithValue("$qty", int.TryParse(quantity, out var q) ? q : 0);
+        updateCmd.Parameters.AddWithValue("$price", double.TryParse(retailPrice, out var p) ? p : 0);
+
+        updateCmd.ExecuteNonQuery();
+        LoadData();
+    }
+
+    private async Task DeleteRecord()
+    {
+        if (string.IsNullOrWhiteSpace(saleCode))
+        {
+            await Application.Current!.Windows[0].Page!.DisplayAlertAsync("Ошибка", "Укажите 'Код продажи' для удаления!", "ОК");
+            return;
+        }
+
+        using var connection = GetConnection();
+        connection.Open();
+
+        var deleteCmd = connection.CreateCommand();
+        deleteCmd.CommandText = "DELETE FROM Sales WHERE SaleCode = $code";
+        deleteCmd.Parameters.AddWithValue("$code", saleCode);
+
+        deleteCmd.ExecuteNonQuery();
+        ClearFields();
+        LoadData();
+    }
+
+    private void ClearFields()
+    {
+        saleCode = productName = saleDate = quantity = retailPrice = "";
+    }
+}

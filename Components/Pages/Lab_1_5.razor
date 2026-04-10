@@ -1,0 +1,22 @@
+﻿@page "/LabFive"
+@inject NavigationManager Navigation
+
+<h3>Лабораторная работа 5: Виджет Listbox (Список)</h3>
+<p>Выберите задание для проверки:</p>
+
+<button @onclick='() => Navigation.NavigateTo("/lab5/task1")'>Задание 1: Список с множественным выбором</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab5/task2")'>Задание 2: Вывод в консоль</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab5/task3")'>Задание 3: Добавление из поля ввода</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab5/task4")'>Задание 4: Печать списка</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab5/task5")'>Задание 5: Работа с выделенными элементами</button>
+<br />
+<br />
+<button @onclick='() => Navigation.NavigateTo("/lab5/task6")'>Задание 6: Перемещение товаров</button>

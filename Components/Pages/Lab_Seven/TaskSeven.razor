@@ -1,0 +1,30 @@
+﻿@page "/lab7/task7"
+
+<a href="/LabSeven">⬅ Назад к меню</a>
+<hr />
+<p>Кликните на фигуру:</p>
+
+<svg width="600" height="150" style="background: white; border: 1px solid black;">
+    @if (showRect)
+    {
+        <rect x="50" y="50" width="50" height="50" fill="blue" @onclick="() => showRect = false" />
+    }
+    else
+    {
+        <text>Прямоугольник</text>
+    }
+
+    @if (showOval)
+    {
+        <circle cx="200" cy="75" r="25" fill="red" @onclick="() => showOval = false" />
+    }
+    else
+    {
+        <text>Круг</text>
+    }
+</svg>
+
+@code {
+    private bool showRect = true;
+    private bool showOval = true;
+}
